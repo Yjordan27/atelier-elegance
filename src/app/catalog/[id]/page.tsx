@@ -38,7 +38,7 @@ export default function CatalogItemDetailPage() {
 
   const handleReplicate = () => {
     if (!user) {
-      router.push('/login?redirect=/catalog/' + id);
+      router.push(`/login?redirect=/catalog/${id}`);
       return;
     }
     router.push(`/dashboard/client/orders/new?replicate=${id}`);
