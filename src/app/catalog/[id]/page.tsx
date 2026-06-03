@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -17,12 +17,14 @@ import {
   Scissors
 } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useUser } from "@/firebase";
 
 export default function CatalogItemDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const id = params.id as string;
+  const { user } = useUser();
 
-  // Mock data matching the catalog page
   const items = [
     { id: '1', title: "Vestido de Gala 'Seda Real'", category: 'Vestidos', img: 'catalog-dress', date: '2024-02-15', description: "Un diseño exclusivo confeccionado con la más fina seda. Ideal para eventos nocturnos de alta alcurnia." },
     { id: '2', title: "Uniforme Corporativo Tech", category: 'Uniformes', img: 'catalog-uniform', date: '2024-02-10', description: "Resistencia y estilo para el entorno profesional moderno. Telas inteligentes que no requieren planchado." },
@@ -34,6 +36,14 @@ export default function CatalogItemDetailPage() {
   const item = items.find(i => i.id === id) || items[0];
   const placeholder = PlaceHolderImages.find(p => p.id === item.img);
 
+  const handleReplicate = () => {
+    if (!user) {
+      router.push('/login?redirect=/catalog/' + id);
+      return;
+    }
+    router.push(`/dashboard/client/orders/new?replicate=${id}`);
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -44,7 +54,6 @@ export default function CatalogItemDetailPage() {
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          {/* Image Section */}
           <div className="relative aspect-[3/4] rounded-[3rem] overflow-hidden shadow-2xl">
             <Image
               src={placeholder?.imageUrl || ""}
@@ -60,7 +69,6 @@ export default function CatalogItemDetailPage() {
             </div>
           </div>
 
-          {/* Info Section */}
           <div className="space-y-8">
             <div className="space-y-4">
               <h1 className="text-5xl font-bold font-headline text-primary leading-tight">{item.title}</h1>
@@ -94,11 +102,12 @@ export default function CatalogItemDetailPage() {
             </div>
 
             <div className="pt-8 flex flex-col sm:flex-row gap-4">
-              <Link href="/dashboard/client/orders/new" className="flex-1">
-                <Button className="w-full h-16 bg-accent hover:bg-accent/90 text-primary-foreground font-bold text-lg rounded-2xl shadow-lg shadow-accent/20">
-                  Solicitar este diseño
-                </Button>
-              </Link>
+              <Button 
+                onClick={handleReplicate}
+                className="flex-1 h-16 bg-accent hover:bg-accent/90 text-primary-foreground font-bold text-lg rounded-2xl shadow-lg shadow-accent/20"
+              >
+                Replicar este diseño
+              </Button>
               <Button variant="outline" className="h-16 px-8 rounded-2xl border-primary/20 text-primary font-bold">
                 <Share2 className="w-5 h-5 mr-2" />
                 Compartir
@@ -109,8 +118,10 @@ export default function CatalogItemDetailPage() {
               <MessageSquare className="w-8 h-8 text-primary shrink-0 mt-1" />
               <div className="space-y-2">
                 <h4 className="font-bold text-primary">¿Tienes dudas sobre este modelo?</h4>
-                <p className="text-sm text-muted-foreground">Escríbenos directamente y un asesor te ayudará con las medidas y opciones de tela disponibles.</p>
-                <Button variant="link" className="p-0 text-accent font-bold h-auto">Consultar por WhatsApp</Button>
+                <p className="text-sm text-muted-foreground">Escríbenos directamente y un administrador te ayudará con las medidas y opciones de tela disponibles.</p>
+                <Link href="/dashboard/client/chat">
+                  <Button variant="link" className="p-0 text-accent font-bold h-auto">Consultar por Chat Interno</Button>
+                </Link>
               </div>
             </div>
           </div>

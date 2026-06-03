@@ -1,0 +1,68 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Información extendida del usuario.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "CLIENT"] },
+        "avatarUrl": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido de confección o arreglo.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "type": { "type": "string" },
+        "description": { "type": "string" },
+        "urgency": { "type": "string", "enum": ["Normal", "Urgente", "Muy urgente"] },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "replicatedFrom": { "type": "string", "description": "ID del item del catálogo si es una réplica" }
+      }
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Mensaje en una conversación.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "audioUrl": { "type": "string", "description": "Data URI del audio en base64" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["text", "audio"] }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Perfiles de usuario."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Colección de pedidos."
+    },
+    "/chatRooms/{roomId}": {
+      "schema": { "type": "object", "properties": { "participants": { "type": "array" } } },
+      "description": "Salas de chat entre clientes y admins."
+    },
+    "/chatRooms/{roomId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Mensajes individuales."
+    }
+  }
+}
