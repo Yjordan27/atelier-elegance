@@ -100,17 +100,17 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-white flex flex-col">
       <Navbar />
-      <main className="flex-1 flex items-center justify-center p-4">
-        <Card className="w-full max-w-md border-none shadow-2xl rounded-[2.5rem] overflow-hidden">
+      <main className="flex-1 flex items-center justify-center p-4 bg-slate-50/50">
+        <Card className="w-full max-w-md border border-slate-200 shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
           <Tabs defaultValue="login" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 rounded-none h-14 bg-muted/50">
-              <TabsTrigger value="login" className="data-[state=active]:bg-white data-[state=active]:text-primary font-bold">Inicia Sesión</TabsTrigger>
-              <TabsTrigger value="register" className="data-[state=active]:bg-white data-[state=active]:text-primary font-bold">Regístrate</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-2 rounded-none h-14 bg-slate-100/50">
+              <TabsTrigger value="login" className="data-[state=active]:bg-white data-[state=active]:text-primary font-bold transition-all">Inicia Sesión</TabsTrigger>
+              <TabsTrigger value="register" className="data-[state=active]:bg-white data-[state=active]:text-primary font-bold transition-all">Regístrate</TabsTrigger>
             </TabsList>
             
-            <TabsContent value="login">
+            <TabsContent value="login" className="mt-0">
               <form onSubmit={(e) => handleAuth(e, "login")}>
                 <CardHeader className="text-center space-y-2 py-8">
                   <CardTitle className="text-3xl font-headline text-primary">Bienvenido</CardTitle>
@@ -121,33 +121,33 @@ export default function LoginPage() {
                     <Label htmlFor="email-login">Email</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input id="email-login" name="email" type="email" placeholder="tu@email.com" className="pl-10 h-12 rounded-xl" required />
+                      <Input id="email-login" name="email" type="email" placeholder="tu@email.com" className="pl-10 h-12 rounded-xl focus:ring-primary" required />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="password-login">Contraseña</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input id="password-login" name="password" type="password" placeholder="••••••••" className="pl-10 h-12 rounded-xl" required />
+                      <Input id="password-login" name="password" type="password" placeholder="••••••••" className="pl-10 h-12 rounded-xl focus:ring-primary" required />
                     </div>
                   </div>
                 </CardContent>
                 <CardFooter className="flex flex-col gap-4 py-8">
-                  <Button type="submit" className="w-full h-12 rounded-xl font-bold text-lg" disabled={loading}>
+                  <Button type="submit" className="w-full h-12 rounded-xl font-bold text-lg shadow-lg shadow-primary/10" disabled={loading}>
                     {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Entrar"}
                   </Button>
                   <div className="relative w-full">
-                    <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
-                    <div className="relative flex justify-center text-xs uppercase"><span className="bg-background px-2 text-muted-foreground">O continúa con</span></div>
+                    <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-slate-100" /></div>
+                    <div className="relative flex justify-center text-xs uppercase"><span className="bg-white px-2 text-muted-foreground">O continúa con</span></div>
                   </div>
-                  <Button type="button" variant="outline" className="w-full h-12 rounded-xl border-primary/20 hover:bg-primary/5 font-bold" onClick={handleGoogleSignIn} disabled={loading}>
+                  <Button type="button" variant="outline" className="w-full h-12 rounded-xl border-slate-200 hover:bg-slate-50 font-bold" onClick={handleGoogleSignIn} disabled={loading}>
                     Google
                   </Button>
                 </CardFooter>
               </form>
             </TabsContent>
 
-            <TabsContent value="register">
+            <TabsContent value="register" className="mt-0">
               <form onSubmit={(e) => handleAuth(e, "register")}>
                 <CardHeader className="text-center space-y-2 py-8">
                   <CardTitle className="text-3xl font-headline text-primary">Crea tu Cuenta</CardTitle>
@@ -158,26 +158,26 @@ export default function LoginPage() {
                     <Label htmlFor="name-reg">Nombre Completo</Label>
                     <div className="relative">
                       <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input id="name-reg" name="name" placeholder="Ej. Juan Pérez" className="pl-10 h-12 rounded-xl" required />
+                      <Input id="name-reg" name="name" placeholder="Ej. Juan Pérez" className="pl-10 h-12 rounded-xl focus:ring-primary" required />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email-reg">Email</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input id="email-reg" name="email" type="email" placeholder="tu@email.com" className="pl-10 h-12 rounded-xl" required />
+                      <Input id="email-reg" name="email" type="email" placeholder="tu@email.com" className="pl-10 h-12 rounded-xl focus:ring-primary" required />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="password-reg">Contraseña</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input id="password-reg" name="password" type="password" placeholder="Mínimo 6 caracteres" className="pl-10 h-12 rounded-xl" required minLength={6} />
+                      <Input id="password-reg" name="password" type="password" placeholder="Mínimo 6 caracteres" className="pl-10 h-12 rounded-xl focus:ring-primary" required minLength={6} />
                     </div>
                   </div>
                 </CardContent>
                 <CardFooter className="flex flex-col gap-4 py-8">
-                  <Button type="submit" className="w-full h-12 rounded-xl font-bold text-lg bg-accent hover:bg-accent/90 text-accent-foreground" disabled={loading}>
+                  <Button type="submit" className="w-full h-12 rounded-xl font-bold text-lg bg-accent hover:bg-accent/90 text-white shadow-lg shadow-accent/10" disabled={loading}>
                     {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Crear Cuenta"}
                   </Button>
                 </CardFooter>
