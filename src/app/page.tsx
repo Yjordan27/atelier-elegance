@@ -41,7 +41,7 @@ export default function Home() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl space-y-8">
             <h1 className="text-5xl md:text-7xl font-bold text-white font-headline leading-tight">
-              Maestría en Hilo, <span className="text-accent italic">Elegancia Café y Blanca</span>.
+              Maestría en Hilo, <span className="text-accent italic">Elegancia Verde y Blanca</span>.
             </h1>
             <p className="text-xl text-white/90 font-body max-w-xl">
               Desde uniformes estudiantiles de gala hasta vestidos personalizados. Unimos la tradición de la costura con la visión moderna de TramaPro.
