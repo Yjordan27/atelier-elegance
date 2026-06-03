@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Professional tailor working on a garment",
+      "imageUrl": "https://picsum.photos/seed/tailor1/1200/600",
+      "imageHint": "tailor sewing"
+    },
+    {
+      "id": "catalog-dress",
+      "description": "Elegant custom-made evening dress",
+      "imageUrl": "https://picsum.photos/seed/dress1/600/800",
+      "imageHint": "elegant dress"
+    },
+    {
+      "id": "catalog-uniform",
+      "description": "High-quality corporate uniforms",
+      "imageUrl": "https://picsum.photos/seed/uniform1/600/800",
+      "imageHint": "corporate uniform"
+    },
+    {
+      "id": "catalog-embroidery",
+      "description": "Detailed custom embroidery work",
+      "imageUrl": "https://picsum.photos/seed/embroidery1/600/800",
+      "imageHint": "embroidery detail"
+    },
+    {
+      "id": "catalog-kids",
+      "description": "Adorable custom children's clothing",
+      "imageUrl": "https://picsum.photos/seed/kids1/600/800",
+      "imageHint": "children clothing"
+    },
+    {
+      "id": "catalog-typical",
+      "description": "Traditional typical costume with rich details",
+      "imageUrl": "https://picsum.photos/seed/typical1/600/800",
+      "imageHint": "traditional costume"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Happy customer in custom suit",
+      "imageUrl": "https://picsum.photos/seed/customer1/200/200",
+      "imageHint": "happy person"
+    }
+  ]
 }
