@@ -1,34 +1,42 @@
-
 "use client";
 
 import { Navbar } from "@/components/layout/Navbar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { 
   Users, 
   ShoppingBag, 
-  Clock, 
-  Calendar as CalendarIcon, 
   TrendingUp, 
   AlertCircle,
   Scissors,
   BarChart3,
   Layers,
-  ChevronRight,
-  MoreVertical,
-  Plus,
-  Package
+  Calendar as CalendarIcon,
+  Package,
+  MessageSquareWarning,
+  ArrowRight
 } from "lucide-react";
 import Link from "next/link";
+import { useFirestore, useCollection } from "@/firebase";
+import { collection, query, where } from "firebase/firestore";
+import { useMemoFirebase } from "@/firebase/use-memo-firebase";
 
 export default function AdminDashboard() {
+  const firestore = useFirestore();
+
+  const alertsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'chatRooms'), where('needsAdmin', '==', true));
+  }, [firestore]);
+
+  const { data: alerts } = useCollection(alertsQuery);
+
   const stats = [
     { label: 'Pedidos Hoy', value: '12', icon: ShoppingBag, color: 'text-primary', bg: 'bg-primary/10' },
     { label: 'Nuevos Clientes', value: '24', icon: Users, color: 'text-blue-500', bg: 'bg-blue-50' },
     { label: 'Ingresos Mensuales', value: '$12,450', icon: TrendingUp, color: 'text-green-500', bg: 'bg-green-50' },
-    { label: 'Pendientes Revisión', value: '5', icon: AlertCircle, color: 'text-orange-500', bg: 'bg-orange-50' },
+    { label: 'Alertas IA', value: alerts?.length.toString() || '0', icon: AlertCircle, color: 'text-orange-500', bg: 'bg-orange-50' },
   ];
 
   return (
@@ -71,13 +79,41 @@ export default function AdminDashboard() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2 space-y-8">
+            {/* AI Alerts Section */}
+            {alerts && alerts.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="text-2xl font-bold font-headline text-primary flex items-center gap-2">
+                  <MessageSquareWarning className="w-6 h-6 text-orange-500" />
+                  Alertas de Atención Humana
+                </h2>
+                <div className="grid gap-4">
+                  {alerts.map((alert: any) => (
+                    <Card key={alert.id} className="border-l-4 border-l-orange-500 shadow-sm rounded-2xl">
+                      <CardContent className="p-6 flex items-center justify-between">
+                        <div className="space-y-1">
+                          <p className="font-bold">Sala: {alert.id}</p>
+                          <p className="text-sm text-muted-foreground italic">Motivo: {alert.lastEscalationReason}</p>
+                        </div>
+                        <Link href="/dashboard/admin/chat">
+                          <Button size="sm" variant="outline" className="rounded-xl gap-2 font-bold">
+                            Atender Chat
+                            <ArrowRight className="w-4 h-4" />
+                          </Button>
+                        </Link>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="p-12 bg-white rounded-[3rem] shadow-sm border flex flex-col items-center text-center space-y-6">
               <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center text-accent">
                 <Scissors className="w-10 h-10" />
               </div>
               <div>
                 <h2 className="text-2xl font-bold font-headline text-primary">Bienvenido al Centro de Control</h2>
-                <p className="text-muted-foreground max-w-sm mx-auto">Selecciona un apartado para empezar a gestionar tu taller. Tienes 5 pedidos nuevos esperando revisión.</p>
+                <p className="text-muted-foreground max-w-sm mx-auto">Selecciona un apartado para empezar a gestionar tu taller.</p>
               </div>
               <div className="grid grid-cols-2 gap-4 w-full max-w-md">
                 <Link href="/dashboard/admin/orders" className="p-6 bg-background rounded-2xl border hover:border-primary transition-colors text-center space-y-2">

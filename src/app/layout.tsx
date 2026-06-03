@@ -1,8 +1,8 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
 import { Toaster } from '@/components/ui/toaster';
+import { FloatingAssistant } from '@/components/chat/FloatingAssistant';
 
 export const metadata: Metadata = {
   title: 'TramaPro - Gestión de Costurería y Confección',
@@ -24,6 +24,7 @@ export default function RootLayout({
       <body className="font-body antialiased selection:bg-accent selection:text-accent-foreground">
         <FirebaseClientProvider>
           {children}
+          <FloatingAssistant />
           <Toaster />
         </FirebaseClientProvider>
       </body>

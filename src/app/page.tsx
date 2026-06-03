@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -11,9 +10,9 @@ import {
   Palette, 
   Star,
   ChevronRight,
-  Phone,
   Scissors,
-  Mail
+  Mail,
+  Phone
 } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -163,17 +162,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* WhatsApp Button */}
-      <a
-        href="https://wa.me/yourphonenumber"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center animate-bounce"
-      >
-        <Phone className="w-8 h-8" />
-        <span className="sr-only">Contactar por WhatsApp</span>
-      </a>
 
       {/* Footer */}
       <footer id="contact" className="bg-primary text-white pt-24 pb-12 mt-auto">
