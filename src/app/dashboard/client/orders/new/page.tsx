@@ -18,8 +18,6 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { 
   Upload, 
-  Calendar as CalendarIcon, 
-  Info, 
   CheckCircle2, 
   ChevronLeft,
   Loader2
@@ -29,6 +27,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { toast } from "@/hooks/use-toast";
 import { useUser, useFirestore } from "@/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { CATALOG_DATA } from "@/lib/catalog-data";
 
 function NewOrderForm() {
   const searchParams = useSearchParams();
@@ -51,17 +50,22 @@ function NewOrderForm() {
 
   useEffect(() => {
     if (replicateId) {
-      const items = [
-        { id: '1', title: "Vestido de Gala 'Seda Real'", category: 'Vestidos' },
-        { id: '2', title: "Uniforme Corporativo Tech", category: 'Uniformes' },
-        { id: '3', title: "Bordado Artesanal Flores", category: 'Bordados' },
-        { id: '4', title: "Colección Primavera Kids", category: 'Ropa infantil' },
-        { id: '5', title: "Traje Típico Región Andina", category: 'Trajes típicos' },
-      ];
-      const item = items.find(i => i.id === replicateId);
-      if (item) {
-        setDescription(`Réplica del diseño: ${item.title}.\n\nPor favor, indica cualquier ajuste adicional:`);
-        setOrderType("confeccion");
+      // Buscar en toda la estructura de CATALOG_DATA
+      let foundItem = null;
+      for (const cat of CATALOG_DATA) {
+        for (const sub of cat.subCategories) {
+          const item = sub.items.find(i => i.id === replicateId);
+          if (item) {
+            foundItem = { ...item, subCategoryName: sub.name };
+            break;
+          }
+        }
+        if (foundItem) break;
+      }
+
+      if (foundItem) {
+        setDescription(`SOLICITUD DE RÉPLICA:\nDiseño: ${foundItem.title}\nColección: ${foundItem.subCategoryName}\n\nPor favor, añade tus medidas o ajustes específicos:`);
+        setOrderType("uniforme");
       }
     }
   }, [replicateId]);
@@ -122,7 +126,7 @@ function NewOrderForm() {
 
   return (
     <>
-      <div className="mb-10">
+      <div className="mb-10 w-full">
         <Link href="/dashboard/client" className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors gap-2 mb-4 group">
           <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           Volver al panel
@@ -131,13 +135,13 @@ function NewOrderForm() {
           {replicateId ? "Replicar Diseño" : "Nueva Solicitud"}
         </h1>
         <p className="text-muted-foreground text-lg">
-          {replicateId ? "Confirma los detalles para la réplica de este diseño." : "Cuéntanos sobre tu proyecto personalizado."}
+          {replicateId ? "Confirma los detalles para la réplica de este diseño de nuestra colección." : "Cuéntanos sobre tu proyecto personalizado."}
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-10">
+      <form onSubmit={handleSubmit} className="space-y-10 w-full">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Card className="border-none shadow-sm rounded-3xl p-2">
+          <Card className="border-none shadow-sm rounded-[3rem] p-2 bg-white">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Detalles</CardTitle>
               <CardDescription>Información sobre tu pedido.</CardDescription>
@@ -153,19 +157,19 @@ function NewOrderForm() {
                     <SelectItem value="confeccion">Confección Nueva</SelectItem>
                     <SelectItem value="arreglo">Arreglo / Reparación</SelectItem>
                     <SelectItem value="bordado">Bordado</SelectItem>
-                    <SelectItem value="uniforme">Uniforme</SelectItem>
+                    <SelectItem value="uniforme">Uniforme Escolar</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="description">Descripción</Label>
+                <Label htmlFor="description">Descripción y Medidas</Label>
                 <Textarea 
                   id="description" 
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Describe los detalles específicos..." 
-                  className="min-h-[150px] rounded-xl"
+                  placeholder="Escribe aquí tus medidas o detalles del pedido..." 
+                  className="min-h-[200px] rounded-[2rem] p-6 focus:ring-primary"
                   required
                 />
               </div>
@@ -173,31 +177,32 @@ function NewOrderForm() {
           </Card>
 
           <div className="space-y-8">
-            <Card className="border-none shadow-sm rounded-3xl p-2">
+            <Card className="border-none shadow-sm rounded-[3rem] p-2 bg-white">
               <CardHeader>
                 <CardTitle className="font-headline text-2xl">Referencias</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="border-2 border-dashed border-muted rounded-[2rem] p-10 flex flex-col items-center justify-center text-center space-y-4">
-                  <Upload className="w-8 h-8 text-muted-foreground" />
-                  <p className="font-bold">Subir fotos o bocetos</p>
+                <div className="border-2 border-dashed border-muted rounded-[2rem] p-12 flex flex-col items-center justify-center text-center space-y-4 hover:border-primary/40 transition-colors cursor-pointer group">
+                  <Upload className="w-10 h-10 text-muted-foreground group-hover:text-primary transition-colors" />
+                  <p className="font-bold text-muted-foreground group-hover:text-primary">Subir fotos o bocetos adicionales</p>
+                  <p className="text-xs text-muted-foreground">Opcional para diseños personalizados</p>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-none shadow-sm rounded-3xl p-2 bg-primary text-white">
+            <Card className="border-none shadow-sm rounded-[3rem] p-2 bg-primary text-white">
               <CardHeader>
                 <CardTitle className="font-headline text-2xl">Prioridad</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <RadioGroup defaultValue="normal" className="grid grid-cols-1 gap-3">
-                  <div className="flex items-center space-x-3 p-3 rounded-xl border border-white/20 bg-white/5">
+                  <div className="flex items-center space-x-3 p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
                     <RadioGroupItem value="normal" id="normal" className="border-white" />
-                    <Label htmlFor="normal" className="font-bold">Normal</Label>
+                    <Label htmlFor="normal" className="font-bold cursor-pointer flex-1">Normal (8-15 días hábiles)</Label>
                   </div>
-                  <div className="flex items-center space-x-3 p-3 rounded-xl border border-white/20 bg-white/5">
+                  <div className="flex items-center space-x-3 p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
                     <RadioGroupItem value="urgente" id="urgente" className="border-white" />
-                    <Label htmlFor="urgente" className="font-bold text-accent">Urgente</Label>
+                    <Label htmlFor="urgente" className="font-bold text-accent cursor-pointer flex-1">Urgente (3-5 días hábiles)</Label>
                   </div>
                 </RadioGroup>
               </CardContent>
@@ -205,14 +210,15 @@ function NewOrderForm() {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row items-center gap-6 p-8 bg-white rounded-[2.5rem] shadow-sm border">
+        <div className="flex flex-col md:flex-row items-center gap-6 p-10 bg-white rounded-[3rem] shadow-sm border border-primary/10">
           <div className="flex-1">
-            <p className="text-sm text-muted-foreground">Un administrador revisará tu solicitud y se pondrá en contacto contigo por el chat interno.</p>
+            <h4 className="font-bold text-primary mb-1">Pasos siguientes</h4>
+            <p className="text-sm text-muted-foreground">Un administrador revisará tu solicitud, validará el diseño/telas y te contactará por el chat interno para la cotización final.</p>
           </div>
           <Button 
             type="submit" 
             disabled={loading}
-            className="w-full md:w-auto min-w-[200px] h-14 bg-primary text-white font-bold rounded-2xl text-lg"
+            className="w-full md:w-auto min-w-[240px] h-14 bg-primary text-white font-bold rounded-2xl text-lg shadow-xl shadow-primary/20 transition-all hover:scale-105"
           >
             {loading ? <Loader2 className="animate-spin" /> : "Enviar Solicitud"}
           </Button>
@@ -226,11 +232,9 @@ export default function NewOrderPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container mx-auto px-4 py-12 max-w-4xl flex flex-col items-center">
+      <main className="container mx-auto px-4 py-12 max-w-5xl flex flex-col items-center">
         <Suspense fallback={<div className="flex items-center gap-2 text-primary font-bold"><Loader2 className="animate-spin" /> Preparando formulario...</div>}>
-          <div className="w-full">
-            <NewOrderForm />
-          </div>
+          <NewOrderForm />
         </Suspense>
       </main>
     </div>

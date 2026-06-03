@@ -16,7 +16,7 @@ export type RequestStatus =
 
 export type UrgencyLevel = 'Normal' | 'Urgente' | 'Muy urgente';
 
-export type GarmentCategory = 
+export type GarmentCategoryType = 
   | 'Vestidos'
   | 'Uniformes'
   | 'Bordados'
@@ -27,59 +27,62 @@ export type GarmentCategory =
   | 'Ropa empresarial'
   | 'Otro';
 
-export interface User {
+export interface Fabric {
   id: string;
   name: string;
-  email: string;
-  role: Role;
-  avatarUrl?: string;
+  description: string;
+  imageUrl: string;
+  imageHint: string;
 }
 
 export interface CatalogItem {
   id: string;
   title: string;
   description: string;
-  category: GarmentCategory;
-  images: string[];
-  videos?: string[];
-  publishedAt: string;
-  tags: string[];
-  isFeatured?: boolean;
+  imageUrl: string;
+  imageHint: string;
+  category: string;
+  subCategory?: string;
+  priceTag?: string;
 }
 
-export interface ProjectOrder {
+export interface SubCategory {
   id: string;
-  orderNumber: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  imageHint: string;
+  items: CatalogItem[];
+  fabrics: Fabric[];
+}
+
+export interface MainCategory {
+  id: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  imageHint: string;
+  subCategories: SubCategory[];
+}
+
+export interface UserProfile {
+  uid: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: Role;
+  avatarUrl?: string;
+}
+
+export interface Order {
+  id?: string;
+  orderNumber?: string;
   clientId: string;
+  clientName: string;
   type: string;
   description: string;
   urgency: UrgencyLevel;
   status: RequestStatus;
-  createdAt: string;
-  deliveryDate?: string;
-  assignedAdminId?: string;
-  attachments: Attachment[];
-  history: HistoryEvent[];
-}
-
-export interface Attachment {
-  id: string;
-  type: 'image' | 'video' | 'pdf';
-  url: string;
-  name: string;
-}
-
-export interface HistoryEvent {
-  id: string;
-  status: RequestStatus;
-  timestamp: string;
-  note?: string;
-}
-
-export interface Message {
-  id: string;
-  senderId: string;
-  text: string;
-  timestamp: string;
-  attachments?: Attachment[];
+  createdAt: any;
+  replicatedFrom?: string;
 }
