@@ -14,11 +14,12 @@ import {
   signInWithEmailAndPassword, 
   createUserWithEmailAndPassword, 
   signInWithPopup, 
-  GoogleAuthProvider 
+  GoogleAuthProvider,
+  User
 } from "firebase/auth";
-import { doc, setDoc, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { toast } from "@/hooks/use-toast";
-import { Loader2, Mail, Lock, User as UserIcon, Phone } from "lucide-react";
+import { Loader2, Mail, Lock, User as UserIcon, Phone, ArrowRight } from "lucide-react";
 
 function LoginForm() {
   const router = useRouter();
@@ -26,6 +27,8 @@ function LoginForm() {
   const auth = useAuth();
   const firestore = useFirestore();
   const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState<"auth" | "phone">("auth");
+  const [pendingUser, setPendingUser] = useState<User | null>(null);
   const redirect = searchParams.get("redirect") || "/";
 
   const handleAuth = async (e: React.FormEvent<HTMLFormElement>, mode: "login" | "register") => {
@@ -42,7 +45,6 @@ function LoginForm() {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
         
-        // Asignación de rol básica basada en el email para propósitos de demo
         const role = email.toLowerCase().includes("admin") ? "ADMIN" : "CLIENT";
 
         await setDoc(doc(firestore, "users", user.uid), {
@@ -78,17 +80,17 @@ function LoginForm() {
       const userCredential = await signInWithPopup(auth, provider);
       const user = userCredential.user;
 
-      // Actualizar perfil si es nuevo, pero no sobreescribir si ya existe
-      await setDoc(doc(firestore, "users", user.uid), {
-        uid: user.uid,
-        name: user.displayName || "Usuario Google",
-        email: user.email,
-        role: "CLIENT",
-        createdAt: serverTimestamp(),
-      }, { merge: true });
+      // Verificar si el usuario ya tiene perfil en Firestore
+      const userDoc = await getDoc(doc(firestore, "users", user.uid));
 
-      toast({ title: "Sesión iniciada", description: "Acceso con Google exitoso." });
-      router.push(redirect);
+      if (userDoc.exists()) {
+        toast({ title: "Sesión iniciada", description: "Acceso con Google exitoso." });
+        router.push(redirect);
+      } else {
+        // Nuevo usuario de Google, necesitamos su teléfono
+        setPendingUser(user);
+        setStep("phone");
+      }
     } catch (error: any) {
       toast({
         variant: "destructive",
@@ -99,6 +101,70 @@ function LoginForm() {
       setLoading(false);
     }
   };
+
+  const handleCompleteProfile = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!pendingUser) return;
+
+    setLoading(true);
+    const formData = new FormData(e.currentTarget);
+    const phone = formData.get("phone") as string;
+
+    try {
+      await setDoc(doc(firestore, "users", pendingUser.uid), {
+        uid: pendingUser.uid,
+        name: pendingUser.displayName || "Usuario Google",
+        email: pendingUser.email,
+        phone: phone,
+        role: "CLIENT",
+        createdAt: serverTimestamp(),
+      });
+
+      toast({ title: "Perfil completado", description: "¡Bienvenido a TramaPro!" });
+      router.push(redirect);
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error al guardar",
+        description: "No se pudo completar el perfil.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (step === "phone") {
+    return (
+      <Card className="w-full max-w-md border border-slate-200 shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
+        <form onSubmit={handleCompleteProfile}>
+          <CardHeader className="text-center space-y-2 py-8">
+            <CardTitle className="text-3xl font-headline text-primary">Casi listo</CardTitle>
+            <CardDescription>Para finalizar tu registro, necesitamos un número de contacto válido para WhatsApp o llamadas.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="phone-complete">WhatsApp / Teléfono</Label>
+              <div className="relative">
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input 
+                  id="phone-complete" 
+                  name="phone" 
+                  placeholder="Ej. +1 234 567 890" 
+                  className="pl-10 h-12 rounded-xl focus:ring-primary" 
+                  required 
+                />
+              </div>
+            </div>
+          </CardContent>
+          <CardFooter className="flex flex-col gap-4 py-8">
+            <Button type="submit" className="w-full h-12 rounded-xl font-bold text-lg bg-accent hover:bg-accent/90 text-white shadow-lg shadow-accent/10" disabled={loading}>
+              {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Finalizar Registro"}
+            </Button>
+          </CardFooter>
+        </form>
+      </Card>
+    );
+  }
 
   return (
     <Card className="w-full max-w-md border border-slate-200 shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
