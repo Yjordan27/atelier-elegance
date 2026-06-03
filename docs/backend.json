@@ -1,4 +1,3 @@
-
 {
   "entities": {
     "UserProfile": {
@@ -9,6 +8,7 @@
         "uid": { "type": "string" },
         "name": { "type": "string" },
         "email": { "type": "string" },
+        "phone": { "type": "string", "description": "Número de teléfono para contacto via WhatsApp" },
         "role": { "type": "string", "enum": ["ADMIN", "CLIENT"] },
         "avatarUrl": { "type": "string" }
       },

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, Suspense } from "react";
@@ -18,7 +17,7 @@ import {
 } from "firebase/auth";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { toast } from "@/hooks/use-toast";
-import { Loader2, Mail, Lock, User as UserIcon } from "lucide-react";
+import { Loader2, Mail, Lock, User as UserIcon, Phone } from "lucide-react";
 
 function LoginForm() {
   const router = useRouter();
@@ -35,6 +34,7 @@ function LoginForm() {
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
     const name = formData.get("name") as string;
+    const phone = formData.get("phone") as string;
 
     try {
       if (mode === "register") {
@@ -47,6 +47,7 @@ function LoginForm() {
           uid: user.uid,
           name: name || user.displayName || "Usuario",
           email: user.email,
+          phone: phone || "",
           role: role,
           createdAt: serverTimestamp(),
         });
@@ -160,6 +161,13 @@ function LoginForm() {
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input id="email-reg" name="email" type="email" placeholder="tu@email.com" className="pl-10 h-12 rounded-xl focus:ring-primary" required />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone-reg">WhatsApp / Teléfono</Label>
+                <div className="relative">
+                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input id="phone-reg" name="phone" placeholder="Ej. +1 234 567 890" className="pl-10 h-12 rounded-xl focus:ring-primary" required />
                 </div>
               </div>
               <div className="space-y-2">
