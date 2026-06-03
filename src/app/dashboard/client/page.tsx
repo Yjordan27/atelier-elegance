@@ -66,7 +66,9 @@ export default function ClientDashboard() {
           <div className="lg:col-span-2 space-y-8">
             <div className="flex items-center justify-between">
               <h2 className="text-2xl font-bold font-headline text-primary">Tus Pedidos Recientes</h2>
-              <Button variant="link" className="text-primary gap-1">Ver todos <ArrowRight className="w-4 h-4" /></Button>
+              <Link href="/dashboard/client/orders">
+                <Button variant="link" className="text-primary gap-1">Ver todos <ArrowRight className="w-4 h-4" /></Button>
+              </Link>
             </div>
             
             <div className="space-y-4">
@@ -87,8 +89,7 @@ export default function ClientDashboard() {
                           </div>
                           <h3 className="text-xl font-bold font-headline">{order.type}</h3>
                           <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                            <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> Entrega: {order.date}</span>
-                            <span className="flex items-center gap-1"><MessageCircle className="w-3 h-3" /> 2 mensajes nuevos</span>
+                            <span className="flex items-center gap-1"><Clock className="w-3 h-3 text-accent" /> Entrega: {order.date}</span>
                           </div>
                         </div>
                       </div>
@@ -103,24 +104,23 @@ export default function ClientDashboard() {
           </div>
 
           <div className="space-y-8">
-            <h2 className="text-2xl font-bold font-headline text-primary">Notificaciones</h2>
+            <h2 className="text-2xl font-bold font-headline text-primary">Atajos Rápidos</h2>
             <Card className="border-none shadow-sm rounded-3xl">
-              <CardContent className="p-6 space-y-6">
-                {[
-                  { title: "¡Pedido Confirmado!", desc: "Tu solicitud ORD-2024-002 ha sido aprobada.", time: "Hace 2 horas" },
-                  { title: "Nuevo Mensaje", desc: "El administrador ha respondido a tu consulta.", time: "Hace 5 horas" },
-                  { title: "Próxima Entrega", desc: "Recuerda que tu pedido ORD-2024-001 está programado para el viernes.", time: "Ayer" }
-                ].map((notif, idx) => (
-                  <div key={idx} className="flex gap-4 group cursor-pointer">
-                    <div className="mt-1 w-2 h-2 rounded-full bg-accent shrink-0" />
-                    <div className="space-y-1">
-                      <p className="font-bold text-sm group-hover:text-primary transition-colors">{notif.title}</p>
-                      <p className="text-xs text-muted-foreground leading-relaxed">{notif.desc}</p>
-                      <p className="text-[10px] text-muted-foreground/60">{notif.time}</p>
-                    </div>
+              <CardContent className="p-6 space-y-4">
+                <Link href="/dashboard/client/orders" className="flex items-center justify-between p-4 bg-background rounded-2xl hover:bg-accent/10 transition-colors group">
+                  <div className="flex items-center gap-3">
+                    <Package className="w-5 h-5 text-primary" />
+                    <span className="font-bold text-sm">Ver mis pedidos</span>
                   </div>
-                ))}
-                <Button variant="outline" className="w-full border-dashed">Ver historial de alertas</Button>
+                  <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link href="/catalog" className="flex items-center justify-between p-4 bg-background rounded-2xl hover:bg-accent/10 transition-colors group">
+                  <div className="flex items-center gap-3">
+                    <Scissors className="w-5 h-5 text-primary" />
+                    <span className="font-bold text-sm">Explorar catálogo</span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />
+                </Link>
               </CardContent>
             </Card>
 

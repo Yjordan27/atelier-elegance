@@ -100,24 +100,30 @@ export default function CatalogPage() {
             const placeholder = PlaceHolderImages.find(p => p.id === item.img);
             return (
               <Card key={item.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-3xl bg-white">
-                <div className="relative aspect-[3/4] overflow-hidden">
-                  <Image
-                    src={placeholder?.imageUrl || ""}
-                    alt={item.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-primary/90 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-                      {item.category}
-                    </span>
+                <Link href={`/catalog/${item.id}`}>
+                  <div className="relative aspect-[3/4] overflow-hidden">
+                    <Image
+                      src={placeholder?.imageUrl || ""}
+                      alt={item.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="bg-primary/90 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                        {item.category}
+                      </span>
+                    </div>
+                    <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <div className="bg-white p-3 rounded-full text-primary shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform">
+                        <Maximize2 className="w-6 h-6" />
+                      </div>
+                    </div>
                   </div>
-                  <button className="absolute bottom-4 right-4 p-2 bg-white/20 backdrop-blur-md rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Maximize2 className="w-5 h-5 text-white" />
-                  </button>
-                </div>
+                </Link>
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold font-headline mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
+                  <h3 className="text-xl font-bold font-headline mb-2 group-hover:text-primary transition-colors">
+                    <Link href={`/catalog/${item.id}`}>{item.title}</Link>
+                  </h3>
                   <div className="flex items-center gap-2 text-muted-foreground text-xs mb-4">
                     <CalendarIcon className="w-3 h-3" />
                     <span>Publicado el {new Date(item.date).toLocaleDateString()}</span>
@@ -127,16 +133,12 @@ export default function CatalogPage() {
                       <Tag className="w-3 h-3" />
                       CALIDAD PREMIUM
                     </span>
-                    <span className="flex items-center gap-1 text-[10px] bg-accent/10 text-primary px-2 py-0.5 rounded-full font-bold">
-                      <Tag className="w-3 h-3" />
-                      DISEÑO ÚNICO
-                    </span>
                   </div>
                 </CardContent>
                 <CardFooter className="px-6 pb-6 pt-0">
-                  <Link href={`/login`} className="w-full">
+                  <Link href={`/catalog/${item.id}`} className="w-full">
                     <Button className="w-full bg-background hover:bg-primary hover:text-white text-primary border-primary/20 variant-outline border rounded-xl font-bold">
-                      Solicitar Similar
+                      Ver Detalles
                     </Button>
                   </Link>
                 </CardFooter>
@@ -148,7 +150,7 @@ export default function CatalogPage() {
         <div className="mt-20 text-center p-12 bg-white rounded-[3rem] shadow-sm border border-dashed border-primary/20 max-w-4xl mx-auto">
           <h2 className="text-3xl font-bold font-headline text-primary mb-4">¿No encuentras lo que buscas?</h2>
           <p className="text-muted-foreground mb-8">Nuestros expertos pueden dar vida a cualquier diseño que tengas en mente. Cuéntanos tu idea y nosotros nos encargamos del resto.</p>
-          <Link href="/register">
+          <Link href="/dashboard/client/orders/new">
             <Button size="lg" className="bg-accent hover:bg-accent/90 text-primary-foreground font-bold px-10 rounded-2xl h-14">
               Iniciar una Solicitud Personalizada
               <ChevronRight className="ml-2 w-5 h-5" />
