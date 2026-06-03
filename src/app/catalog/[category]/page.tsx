@@ -7,7 +7,13 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ChevronLeft, ChevronRight, GraduationCap, ArrowRight, Home, BookOpen } from "lucide-react";
+import { 
+  ChevronLeft, 
+  ArrowRight, 
+  Home, 
+  BookOpen,
+  Library
+} from "lucide-react";
 import { CATALOG_DATA } from "@/lib/catalog-data";
 
 export default function CategorySubPage() {
@@ -18,7 +24,7 @@ export default function CategorySubPage() {
   if (!category) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-2xl font-bold text-primary">Catálogo no encontrado.</p>
+        <p className="text-2xl font-bold text-primary">Categoría no encontrada.</p>
       </div>
     );
   }
@@ -28,7 +34,7 @@ export default function CategorySubPage() {
       <Navbar />
       <main className="container mx-auto px-4 py-12">
         {/* Breadcrumbs Level 2 */}
-        <nav className="flex items-center gap-2 text-xs font-bold text-muted-foreground mb-8 uppercase tracking-widest">
+        <nav className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground mb-8 uppercase tracking-widest overflow-x-auto whitespace-nowrap">
           <Link href="/" className="hover:text-primary flex items-center gap-1 transition-colors">
             <Home className="w-3 h-3" />
             Inicio
@@ -43,8 +49,8 @@ export default function CategorySubPage() {
 
         <header className="mb-16 space-y-6">
           <div className="inline-flex items-center gap-3 px-5 py-2 bg-primary/5 text-primary rounded-2xl border border-primary/10">
-            <BookOpen className="w-5 h-5" />
-            <span className="font-bold text-sm tracking-widest uppercase">Galería de {category.name}</span>
+            <Library className="w-5 h-5" />
+            <span className="font-bold text-sm tracking-widest uppercase">Bibliotecas de {category.name}</span>
           </div>
           <h1 className="text-6xl font-bold font-headline text-primary leading-tight">{category.name}</h1>
           <p className="text-xl text-muted-foreground max-w-3xl leading-relaxed">{category.description}</p>
@@ -67,7 +73,7 @@ export default function CategorySubPage() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-500">
-                      <GraduationCap className="w-6 h-6" />
+                      <BookOpen className="w-6 h-6" />
                     </div>
                     <h3 className="text-3xl font-bold font-headline">{sub.name}</h3>
                   </div>
@@ -76,7 +82,7 @@ export default function CategorySubPage() {
                 
                 <div className="flex items-center justify-between pt-6 border-t border-primary/5">
                   <div className="space-y-1">
-                    <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">Contenido del Catálogo</div>
+                    <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">Archivos del Catálogo</div>
                     <div className="text-sm font-bold text-primary">
                       {sub.items.length} Diseños • {sub.fabrics.length} Telas
                     </div>
@@ -94,7 +100,7 @@ export default function CategorySubPage() {
 
         <Link href="/catalog" className="inline-flex items-center text-muted-foreground hover:text-primary mt-16 group transition-colors font-bold uppercase tracking-widest text-xs">
           <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Volver a galerías principales
+          Volver a catálogos principales
         </Link>
       </main>
     </div>

@@ -17,7 +17,8 @@ import {
   Shirt, 
   Pipette,
   Home,
-  CheckCircle2
+  CheckCircle2,
+  BookMarked
 } from "lucide-react";
 import { CATALOG_DATA } from "@/lib/catalog-data";
 import { useUser } from "@/firebase";
@@ -73,11 +74,14 @@ export default function SubCategoryDetailPage() {
 
         <header className="mb-16 space-y-6">
           <div className="flex items-center gap-3">
-            <Badge className="bg-accent/10 text-primary border-accent/20 px-4 py-1 rounded-full font-bold uppercase tracking-widest text-[10px]">
+            <Badge className="bg-primary/10 text-primary border-primary/20 px-4 py-1 rounded-full font-bold uppercase tracking-widest text-[10px]">
               {category?.name}
             </Badge>
             <span className="text-muted-foreground/30">•</span>
-            <span className="text-primary font-bold text-sm tracking-widest uppercase">Catálogo Institucional</span>
+            <div className="flex items-center gap-2 text-primary font-bold text-[10px] tracking-widest uppercase">
+              <BookMarked className="w-3 h-3" />
+              Catálogo Institucional
+            </div>
           </div>
           <h1 className="text-6xl font-bold font-headline text-primary leading-tight">{sub.name}</h1>
           <p className="text-xl text-muted-foreground max-w-3xl leading-relaxed">{sub.description}</p>
@@ -87,11 +91,11 @@ export default function SubCategoryDetailPage() {
           <TabsList className="bg-white p-2 rounded-[2rem] shadow-sm border h-16 w-full max-w-md">
             <TabsTrigger value="prendas" className="flex-1 rounded-[1.5rem] font-bold data-[state=active]:bg-primary data-[state=active]:text-white h-full transition-all">
               <Shirt className="w-4 h-4 mr-2" />
-              Prendas
+              Colección Prendas
             </TabsTrigger>
             <TabsTrigger value="telas" className="flex-1 rounded-[1.5rem] font-bold data-[state=active]:bg-primary data-[state=active]:text-white h-full transition-all">
               <Pipette className="w-4 h-4 mr-2" />
-              Telas
+              Muestrario Telas
             </TabsTrigger>
           </TabsList>
 
@@ -108,7 +112,7 @@ export default function SubCategoryDetailPage() {
                       data-ai-hint={item.imageHint}
                     />
                     <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-8 text-center space-y-4">
-                      <p className="text-white text-sm font-medium leading-relaxed">Cada prenda se ajusta a tus medidas exactas en nuestro taller.</p>
+                      <p className="text-white text-sm font-medium leading-relaxed">Reproducimos este diseño con tus medidas exactas en nuestro taller.</p>
                       <Button onClick={() => handleReplicate(item.id)} className="bg-white text-primary hover:bg-white/90 font-bold rounded-2xl h-14 px-8 shadow-2xl">
                         Solicitar Réplica
                       </Button>
@@ -120,7 +124,7 @@ export default function SubCategoryDetailPage() {
                     <div className="flex items-center gap-4 pt-6 border-t border-primary/5 text-[10px] font-bold text-primary uppercase tracking-widest">
                       <div className="flex items-center gap-1.5">
                         <Tag className="w-3 h-3 text-accent" />
-                        Ref: TP-{item.id}
+                        Ref: {item.id}
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Scissors className="w-3 h-3 text-accent" />
@@ -151,7 +155,7 @@ export default function SubCategoryDetailPage() {
                     <p className="text-sm text-muted-foreground leading-relaxed">{fabric.description}</p>
                     <div className="flex items-center gap-2 pt-2">
                       <CheckCircle2 className="w-4 h-4 text-accent" />
-                      <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Stock Garantizado</span>
+                      <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Disponibilidad Taller</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -165,7 +169,7 @@ export default function SubCategoryDetailPage() {
               <div className="space-y-4 flex-1">
                 <h4 className="text-3xl font-bold font-headline text-primary">Certificación de Materiales</h4>
                 <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl">
-                  Todas las telas presentadas en este catálogo han sido seleccionadas por su alta durabilidad y solidez de color, cumpliendo con los estándares requeridos para el uso escolar intensivo.
+                  Todas las telas presentadas en este catálogo institucional han sido validadas por su alta durabilidad y solidez de color para el uso intensivo escolar.
                 </p>
               </div>
               <Button variant="outline" className="rounded-2xl border-primary/20 text-primary font-bold hover:bg-primary hover:text-white h-14 px-10 text-lg">
