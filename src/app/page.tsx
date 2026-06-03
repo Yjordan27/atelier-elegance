@@ -8,12 +8,12 @@ import {
   CheckCircle2, 
   Clock, 
   Heart, 
-  MessageSquare, 
   Palette, 
   Star,
   ChevronRight,
   Phone,
-  Scissors
+  Scissors,
+  Mail
 } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -62,13 +62,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services Section */}
-      <section id="services" className="py-24 bg-white">
+      {/* Services Teaser */}
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <h2 className="text-4xl font-bold font-headline text-primary">Nuestros Servicios</h2>
-            <div className="w-20 h-1 bg-accent mx-auto rounded-full"></div>
-            <p className="text-muted-foreground">Expertos en todo tipo de confección y arreglos textiles.</p>
+          <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-4">
+            <div className="max-w-2xl space-y-4">
+              <h2 className="text-4xl font-bold font-headline text-primary">Nuestra Especialidad</h2>
+              <p className="text-muted-foreground">Expertos en todo tipo de confección y arreglos textiles con un enfoque artesanal.</p>
+            </div>
+            <Link href="/services">
+              <Button variant="outline" className="rounded-xl font-bold h-12">Ver todos los servicios</Button>
+            </Link>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -195,8 +199,9 @@ export default function Home() {
               <h4 className="text-xl font-bold font-headline">Enlaces</h4>
               <ul className="space-y-3 text-white/70">
                 <li><Link href="/catalog" className="hover:text-accent transition-colors">Catálogo Público</Link></li>
-                <li><Link href="/login" className="hover:text-accent transition-colors">Solicitar Pedido</Link></li>
-                <li><Link href="/#services" className="hover:text-accent transition-colors">Nuestros Servicios</Link></li>
+                <li><Link href="/services" className="hover:text-accent transition-colors">Nuestros Servicios</Link></li>
+                <li><Link href="/about" className="hover:text-accent transition-colors">Sobre Nosotros</Link></li>
+                <li><Link href="/contact" className="hover:text-accent transition-colors">Contacto</Link></li>
               </ul>
             </div>
             
@@ -208,7 +213,7 @@ export default function Home() {
                   <span>+1 234 567 890</span>
                 </li>
                 <li className="flex gap-3">
-                  <MessageSquare className="w-5 h-5 text-accent" />
+                  <Mail className="w-5 h-5 text-accent" />
                   <span>info@tramapro.com</span>
                 </li>
                 <li>Calle de la Moda #123, Ciudad Textil</li>

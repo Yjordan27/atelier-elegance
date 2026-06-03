@@ -23,9 +23,9 @@ export function Navbar() {
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8">
           <Link href="/catalog" className="text-sm font-medium hover:text-primary transition-colors">Catálogo</Link>
-          <Link href="/#services" className="text-sm font-medium hover:text-primary transition-colors">Servicios</Link>
-          <Link href="/#about" className="text-sm font-medium hover:text-primary transition-colors">Sobre Nosotros</Link>
-          <Link href="/#contact" className="text-sm font-medium hover:text-primary transition-colors">Contacto</Link>
+          <Link href="/services" className="text-sm font-medium hover:text-primary transition-colors">Servicios</Link>
+          <Link href="/about" className="text-sm font-medium hover:text-primary transition-colors">Sobre Nosotros</Link>
+          <Link href="/contact" className="text-sm font-medium hover:text-primary transition-colors">Contacto</Link>
           
           <div className="flex items-center gap-4 border-l pl-8">
             <Link href="/login">
@@ -50,9 +50,9 @@ export function Navbar() {
       {isOpen && (
         <div className="md:hidden absolute top-16 left-0 w-full bg-background border-b p-4 space-y-4 shadow-xl animate-in slide-in-from-top-2">
           <Link href="/catalog" className="block text-lg font-medium py-2" onClick={() => setIsOpen(false)}>Catálogo</Link>
-          <Link href="/#services" className="block text-lg font-medium py-2" onClick={() => setIsOpen(false)}>Servicios</Link>
-          <Link href="/#about" className="block text-lg font-medium py-2" onClick={() => setIsOpen(false)}>Sobre Nosotros</Link>
-          <Link href="/#contact" className="block text-lg font-medium py-2" onClick={() => setIsOpen(false)}>Contacto</Link>
+          <Link href="/services" className="block text-lg font-medium py-2" onClick={() => setIsOpen(false)}>Servicios</Link>
+          <Link href="/about" className="block text-lg font-medium py-2" onClick={() => setIsOpen(false)}>Sobre Nosotros</Link>
+          <Link href="/contact" className="block text-lg font-medium py-2" onClick={() => setIsOpen(false)}>Contacto</Link>
           <div className="pt-4 flex flex-col gap-2">
             <Link href="/login" onClick={() => setIsOpen(false)}>
               <Button variant="outline" className="w-full">Iniciar Sesión</Button>
