@@ -38,14 +38,20 @@ export default function CatalogPage() {
 
   const items = [
     { id: '1', title: "Vestido de Gala 'Seda Real'", category: 'Vestidos', img: 'catalog-dress', date: '2024-02-15' },
-    { id: '2', title: "Uniforme Corporativo Tech", category: 'Uniformes', img: 'catalog-uniform', date: '2024-02-10' },
+    { id: '2', title: "Uniforme Estudiantil de Gala", category: 'Uniformes', img: 'catalog-uniform', date: '2024-02-10' },
     { id: '3', title: "Bordado Artesanal Flores", category: 'Bordados', img: 'catalog-embroidery', date: '2024-01-20' },
     { id: '4', title: "Colección Primavera Kids", category: 'Ropa infantil', img: 'catalog-kids', date: '2024-03-01' },
     { id: '5', title: "Traje Típico Región Andina", category: 'Trajes típicos', img: 'catalog-typical', date: '2023-12-15' },
   ];
 
+  const filteredItems = items.filter(item => {
+    const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCategory = categoryFilter === "all" || item.category === categoryFilter;
+    return matchesSearch && matchesCategory;
+  });
+
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col font-body">
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-12">
@@ -57,11 +63,11 @@ export default function CatalogPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 bg-white rounded-2xl shadow-sm border">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 bg-white rounded-2xl shadow-sm border border-border/50">
             <div className="relative col-span-1 md:col-span-2">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
               <Input 
-                placeholder="Buscar por título o etiqueta..." 
+                placeholder="Buscar por título..." 
                 className="pl-10 h-11 border-none bg-background focus-visible:ring-primary"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -89,17 +95,16 @@ export default function CatalogPage() {
               <SelectContent>
                 <SelectItem value="newest">Más recientes</SelectItem>
                 <SelectItem value="popular">Más solicitados</SelectItem>
-                <SelectItem value="trending">Tendencia</SelectItem>
               </SelectContent>
             </Select>
           </div>
         </header>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-          {items.map((item) => {
+          {filteredItems.map((item) => {
             const placeholder = PlaceHolderImages.find(p => p.id === item.img);
             return (
-              <Card key={item.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-3xl bg-white">
+              <Card key={item.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2rem] bg-white">
                 <Link href={`/catalog/${item.id}`}>
                   <div className="relative aspect-[3/4] overflow-hidden">
                     <Image
@@ -109,7 +114,7 @@ export default function CatalogPage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute top-4 left-4">
-                      <span className="bg-primary/90 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                      <span className="bg-primary/90 backdrop-blur-md text-primary-foreground px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
                         {item.category}
                       </span>
                     </div>
@@ -131,13 +136,13 @@ export default function CatalogPage() {
                   <div className="flex flex-wrap gap-2">
                     <span className="flex items-center gap-1 text-[10px] bg-accent/10 text-primary px-2 py-0.5 rounded-full font-bold">
                       <Tag className="w-3 h-3" />
-                      CALIDAD PREMIUM
+                      ARTESANÍA PREMIUM
                     </span>
                   </div>
                 </CardContent>
                 <CardFooter className="px-6 pb-6 pt-0">
                   <Link href={`/catalog/${item.id}`} className="w-full">
-                    <Button className="w-full bg-background hover:bg-primary hover:text-white text-primary border-primary/20 variant-outline border rounded-xl font-bold">
+                    <Button className="w-full bg-background hover:bg-primary hover:text-white text-primary border-primary/20 variant-outline border rounded-xl font-bold transition-all">
                       Ver Detalles
                     </Button>
                   </Link>
@@ -148,11 +153,11 @@ export default function CatalogPage() {
         </div>
 
         <div className="mt-20 text-center p-12 bg-white rounded-[3rem] shadow-sm border border-dashed border-primary/20 max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold font-headline text-primary mb-4">¿No encuentras lo que buscas?</h2>
-          <p className="text-muted-foreground mb-8">Nuestros expertos pueden dar vida a cualquier diseño que tengas en mente. Cuéntanos tu idea y nosotros nos encargamos del resto.</p>
+          <h2 className="text-3xl font-bold font-headline text-primary mb-4">¿Buscas un diseño específico?</h2>
+          <p className="text-muted-foreground mb-8">Nuestros maestros sastres pueden dar vida a cualquier idea, desde uniformes escolares hasta vestidos de gala. Cuéntanos tu proyecto.</p>
           <Link href="/dashboard/client/orders/new">
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-primary-foreground font-bold px-10 rounded-2xl h-14">
-              Iniciar una Solicitud Personalizada
+            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold px-10 rounded-2xl h-14 shadow-lg shadow-accent/20">
+              Iniciar Solicitud Personalizada
               <ChevronRight className="ml-2 w-5 h-5" />
             </Button>
           </Link>

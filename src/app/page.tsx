@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -12,7 +13,8 @@ import {
   ChevronRight,
   Scissors,
   Mail,
-  Phone
+  Phone,
+  Users
 } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -21,7 +23,7 @@ export default function Home() {
   const catalogSamples = PlaceHolderImages.filter(img => img.id.startsWith('catalog-')).slice(0, 3);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col font-body bg-background">
       <Navbar />
       
       {/* Hero Section */}
@@ -31,29 +33,29 @@ export default function Home() {
             src={heroImg?.imageUrl || ""}
             alt={heroImg?.description || "Hero"}
             fill
-            className="object-cover brightness-[0.4]"
+            className="object-cover brightness-[0.5] contrast-[1.1]"
             priority
-            data-ai-hint="tailor sewing"
+            data-ai-hint="sewing tailor workshop"
           />
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl space-y-8">
             <h1 className="text-5xl md:text-7xl font-bold text-white font-headline leading-tight">
-              Arte en Hilo, <span className="text-accent italic">Calidad en cada Puntada</span>.
+              Maestría en Hilo, <span className="text-accent italic">Elegancia Café y Blanca</span>.
             </h1>
             <p className="text-xl text-white/90 font-body max-w-xl">
-              Desde uniformes corporativos hasta vestidos de gala personalizados. Llevamos tus ideas del boceto a la realidad con la maestría de la costura tradicional.
+              Desde uniformes estudiantiles de gala hasta vestidos personalizados. Unimos la tradición de la costura con la visión moderna de TramaPro.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Link href="/register">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-lg px-8 py-7 h-auto font-bold rounded-xl shadow-lg shadow-primary/20">
-                  Solicitar un Pedido
+              <Link href="/dashboard/client/orders/new">
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-8 py-7 h-auto font-bold rounded-xl shadow-2xl shadow-black/40 border border-white/10">
+                  Iniciar un Pedido
                   <ChevronRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
               <Link href="/catalog">
-                <Button size="lg" variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20 text-lg px-8 py-7 h-auto font-bold rounded-xl backdrop-blur-md">
-                  Ver Catálogo
+                <Button size="lg" variant="outline" className="bg-white/10 text-white border-white/30 hover:bg-white/20 text-lg px-8 py-7 h-auto font-bold rounded-xl backdrop-blur-md">
+                  Explorar Diseños
                 </Button>
               </Link>
             </div>
@@ -62,32 +64,32 @@ export default function Home() {
       </section>
 
       {/* Services Teaser */}
-      <section className="py-24 bg-white">
+      <section className="py-32 bg-white">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-4">
+          <div className="flex flex-col md:flex-row items-end justify-between mb-20 gap-4">
             <div className="max-w-2xl space-y-4">
-              <h2 className="text-4xl font-bold font-headline text-primary">Nuestra Especialidad</h2>
-              <p className="text-muted-foreground">Expertos en todo tipo de confección y arreglos textiles con un enfoque artesanal.</p>
+              <h2 className="text-4xl font-bold font-headline text-primary">Nuestras Especialidades</h2>
+              <p className="text-muted-foreground">Expertos en confección artesanal con materiales de primera calidad para cada necesidad.</p>
             </div>
             <Link href="/services">
-              <Button variant="outline" className="rounded-xl font-bold h-12">Ver todos los servicios</Button>
+              <Button variant="outline" className="rounded-xl font-bold h-12 border-primary/20 text-primary hover:bg-primary/5">Ver todos los servicios</Button>
             </Link>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { title: "Confección a Medida", icon: Palette, desc: "Vestidos, trajes y prendas únicas diseñadas exclusivamente para ti." },
-              { title: "Uniformes", icon: CheckCircle2, desc: "Diseño y fabricación de uniformes empresariales y escolares de alta durabilidad." },
-              { title: "Bordados Personalizados", icon: Star, desc: "Logotipos, nombres y diseños artísticos con hilos de la mejor calidad." },
-              { title: "Arreglos y Ajustes", icon: Clock, desc: "Recupera tus prendas favoritas con ajustes profesionales y precisos." }
+              { title: "Alta Costura", icon: Palette, desc: "Vestidos y trajes únicos diseñados exclusivamente a tu medida." },
+              { title: "Uniformes Escolares", icon: Users, desc: "Fabricación de uniformes estudiantiles duraderos con acabados de gala." },
+              { title: "Bordados de Autor", icon: Star, desc: "Escudos y diseños artísticos con hilos de la mejor calidad." },
+              { title: "Sastrería y Arreglos", icon: Scissors, desc: "Ajustes precisos para que tus prendas favoritas luzcan perfectas." }
             ].map((service, idx) => (
-              <Card key={idx} className="border-none shadow-xl shadow-gray-100 hover:translate-y-[-5px] transition-all duration-300">
-                <CardContent className="pt-8 text-center space-y-4">
-                  <div className="w-16 h-16 bg-background rounded-2xl flex items-center justify-center mx-auto text-primary">
+              <Card key={idx} className="border-none shadow-xl shadow-primary/5 hover:-translate-y-2 transition-all duration-300 rounded-[2rem] bg-background/30">
+                <CardContent className="pt-10 pb-8 text-center space-y-5">
+                  <div className="w-16 h-16 bg-white rounded-[1.25rem] flex items-center justify-center mx-auto text-primary shadow-sm border border-border/50">
                     <service.icon className="w-8 h-8" />
                   </div>
-                  <h3 className="text-xl font-bold font-headline">{service.title}</h3>
-                  <p className="text-muted-foreground text-sm">{service.desc}</p>
+                  <h3 className="text-xl font-bold font-headline text-primary">{service.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed px-2">{service.desc}</p>
                 </CardContent>
               </Card>
             ))}
@@ -96,12 +98,12 @@ export default function Home() {
       </section>
 
       {/* Highlighted Catalog */}
-      <section className="py-24 bg-background">
+      <section className="py-32 bg-background">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
             <div className="space-y-4">
-              <h2 className="text-4xl font-bold font-headline text-primary">Trabajos Recientes</h2>
-              <p className="text-muted-foreground max-w-md">Una muestra de nuestra dedicación y maestría en cada encargo.</p>
+              <h2 className="text-4xl font-bold font-headline text-primary">Nuestras Creaciones</h2>
+              <p className="text-muted-foreground max-w-md">Una galería de nuestra dedicación y maestría en cada puntada.</p>
             </div>
             <Link href="/catalog">
               <Button variant="link" className="text-primary font-bold text-lg group">
@@ -111,115 +113,91 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {catalogSamples.map((item, idx) => (
-              <div key={idx} className="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-2xl">
+              <div key={idx} className="group relative rounded-[2.5rem] overflow-hidden aspect-[4/5] shadow-2xl border border-white">
                 <Image
                   src={item.imageUrl}
                   alt={item.description}
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8 text-white">
-                  <h4 className="text-xl font-bold font-headline mb-2">{item.description}</h4>
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10 text-white">
+                  <h4 className="text-2xl font-bold font-headline mb-3">{item.description}</h4>
                   <div className="flex gap-2">
-                    <span className="text-xs bg-accent/20 border border-accent/30 rounded-full px-3 py-1">Personalizado</span>
-                    <span className="text-xs bg-white/20 rounded-full px-3 py-1">2024</span>
+                    <span className="text-[10px] bg-accent/20 border border-accent/30 rounded-full px-3 py-1 font-bold tracking-widest uppercase">Hecho a Mano</span>
+                    <span className="text-[10px] bg-white/10 border border-white/20 rounded-full px-3 py-1 font-bold tracking-widest uppercase">Colección 2024</span>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-24 bg-white overflow-hidden">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold font-headline text-center text-primary mb-16">Lo que dicen nuestros clientes</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              { name: "Maria Garcia", text: "El vestido para la boda de mi hija quedó impecable. La atención al detalle en los acabados es asombrosa.", img: PlaceHolderImages.find(i => i.id === 'testimonial-1')?.imageUrl },
-              { name: "Roberto Soto", text: "Mandamos a hacer los uniformes de la empresa y la calidad de la tela y el bordado superó nuestras expectativas.", img: "https://picsum.photos/seed/user2/100/100" },
-              { name: "Lucia Mendez", text: "Excelente servicio para arreglos. Mi abrigo favorito quedó como nuevo y ajustado perfectamente.", img: "https://picsum.photos/seed/user3/100/100" }
-            ].map((t, idx) => (
-              <Card key={idx} className="border-none bg-background/50 rounded-3xl p-4">
-                <CardContent className="pt-8 space-y-6">
-                  <div className="flex gap-1 text-accent">
-                    {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 fill-current" />)}
-                  </div>
-                  <p className="italic text-lg text-primary/80">&quot;{t.text}&quot;</p>
-                  <div className="flex items-center gap-4">
-                    <Image src={t.img || ""} alt={t.name} width={48} height={48} className="rounded-full object-cover" />
-                    <div>
-                      <p className="font-bold font-headline">{t.name}</p>
-                      <p className="text-xs text-muted-foreground">Cliente Verificado</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
             ))}
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer id="contact" className="bg-primary text-white pt-24 pb-12 mt-auto">
+      <footer id="contact" className="bg-primary text-primary-foreground pt-24 pb-12 mt-auto border-t border-white/5">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-            <div className="space-y-6">
-              <div className="flex items-center gap-2">
-                <Scissors className="w-8 h-8 text-accent" />
-                <span className="font-headline text-3xl font-bold">TramaPro</span>
-              </div>
-              <p className="text-white/70 text-sm">Especialistas en alta costura, uniformes y arreglos. Transformamos textiles en experiencias memorables.</p>
-              <div className="flex gap-4">
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors cursor-pointer">
-                  <span className="font-bold">fb</span>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+            <div className="space-y-8">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-accent rounded-xl">
+                  <Scissors className="w-8 h-8 text-accent-foreground" />
                 </div>
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors cursor-pointer">
-                  <span className="font-bold">ig</span>
+                <span className="font-headline text-3xl font-bold tracking-tight">TramaPro</span>
+              </div>
+              <p className="text-primary-foreground/70 text-sm leading-relaxed">Especialistas en uniformes estudiantiles de gala, bordados finos y alta costura. Transformamos textiles en identidad.</p>
+              <div className="flex gap-4">
+                <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all cursor-pointer">
+                  <span className="font-bold text-xs">FB</span>
+                </div>
+                <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all cursor-pointer">
+                  <span className="font-bold text-xs">IG</span>
                 </div>
               </div>
             </div>
             
-            <div className="space-y-6">
-              <h4 className="text-xl font-bold font-headline">Enlaces</h4>
-              <ul className="space-y-3 text-white/70">
+            <div className="space-y-8">
+              <h4 className="text-xl font-bold font-headline border-b border-white/10 pb-4">Navegación</h4>
+              <ul className="space-y-4 text-primary-foreground/70 text-sm font-medium">
                 <li><Link href="/catalog" className="hover:text-accent transition-colors">Catálogo Público</Link></li>
-                <li><Link href="/services" className="hover:text-accent transition-colors">Nuestros Servicios</Link></li>
-                <li><Link href="/about" className="hover:text-accent transition-colors">Sobre Nosotros</Link></li>
-                <li><Link href="/contact" className="hover:text-accent transition-colors">Contacto</Link></li>
+                <li><Link href="/services" className="hover:text-accent transition-colors">Servicios Textiles</Link></li>
+                <li><Link href="/about" className="hover:text-accent transition-colors">Sobre el Taller</Link></li>
+                <li><Link href="/contact" className="hover:text-accent transition-colors">Contacto Directo</Link></li>
               </ul>
             </div>
             
-            <div className="space-y-6">
-              <h4 className="text-xl font-bold font-headline">Contacto</h4>
-              <ul className="space-y-3 text-white/70">
-                <li className="flex gap-3">
-                  <Phone className="w-5 h-5 text-accent" />
+            <div className="space-y-8">
+              <h4 className="text-xl font-bold font-headline border-b border-white/10 pb-4">Contacto</h4>
+              <ul className="space-y-4 text-primary-foreground/70 text-sm">
+                <li className="flex gap-4 items-center">
+                  <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-accent">
+                    <Phone className="w-4 h-4" />
+                  </div>
                   <span>+1 234 567 890</span>
                 </li>
-                <li className="flex gap-3">
-                  <Mail className="w-5 h-5 text-accent" />
-                  <span>info@tramapro.com</span>
+                <li className="flex gap-4 items-center">
+                  <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-accent">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <span>taller@tramapro.com</span>
                 </li>
-                <li>Calle de la Moda #123, Ciudad Textil</li>
+                <li className="pl-12">Calle de la Moda #123, Ciudad Textil</li>
               </ul>
             </div>
 
-            <div className="space-y-6">
-              <h4 className="text-xl font-bold font-headline">Horario</h4>
-              <ul className="space-y-3 text-white/70">
-                <li>Lun - Vie: 8:00 AM - 6:00 PM</li>
-                <li>Sábados: 9:00 AM - 1:00 PM</li>
-                <li>Domingos: Cerrado</li>
+            <div className="space-y-8">
+              <h4 className="text-xl font-bold font-headline border-b border-white/10 pb-4">Atención</h4>
+              <ul className="space-y-4 text-primary-foreground/70 text-sm">
+                <li className="flex justify-between"><span>Lun - Vie:</span> <span className="text-accent font-bold">8:00 - 18:00</span></li>
+                <li className="flex justify-between"><span>Sábados:</span> <span className="text-accent font-bold">9:00 - 13:00</span></li>
+                <li className="flex justify-between"><span>Domingos:</span> <span>Cerrado</span></li>
               </ul>
             </div>
           </div>
           
-          <div className="border-t border-white/10 pt-8 text-center text-white/50 text-sm">
-            <p>&copy; {new Date().getFullYear()} TramaPro. Todos los derechos reservados.</p>
+          <div className="border-t border-white/5 pt-10 text-center text-primary-foreground/40 text-[10px] tracking-[0.2em] uppercase font-bold">
+            <p>&copy; {new Date().getFullYear()} TramaPro - Sastrería de Excelencia</p>
           </div>
         </div>
       </footer>
