@@ -1,0 +1,191 @@
+
+"use client";
+
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Navbar } from "@/components/layout/Navbar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAuth, useFirestore } from "@/firebase";
+import { 
+  signInWithEmailAndPassword, 
+  createUserWithEmailAndPassword, 
+  signInWithPopup, 
+  GoogleAuthProvider 
+} from "firebase/auth";
+import { doc, setDoc, serverTimestamp } from "firebase/firestore";
+import { toast } from "@/hooks/use-toast";
+import { Loader2, Mail, Lock, User as UserIcon } from "lucide-react";
+
+export default function LoginPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const auth = useAuth();
+  const firestore = useFirestore();
+  const [loading, setLoading] = useState(false);
+  const redirect = searchParams.get("redirect") || "/";
+
+  const handleAuth = async (e: React.FormEvent<HTMLFormElement>, mode: "login" | "register") => {
+    e.preventDefault();
+    setLoading(true);
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
+    const name = formData.get("name") as string;
+
+    try {
+      if (mode === "register") {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+        
+        // Determinar rol basado en el email para el MVP
+        const role = email.toLowerCase().includes("admin") ? "ADMIN" : "CLIENT";
+
+        // Crear perfil de usuario en Firestore
+        await setDoc(doc(firestore, "users", user.uid), {
+          uid: user.uid,
+          name: name || user.displayName || "Usuario",
+          email: user.email,
+          role: role,
+          createdAt: serverTimestamp(),
+        });
+
+        toast({ title: "Cuenta creada", description: `Bienvenido, ${name}!` });
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+        toast({ title: "Sesión iniciada", description: "¡Qué bueno verte de nuevo!" });
+      }
+      router.push(redirect);
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error de autenticación",
+        description: error.message || "Ocurrió un problema, intenta de nuevo.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setLoading(true);
+    const provider = new GoogleAuthProvider();
+    try {
+      const userCredential = await signInWithPopup(auth, provider);
+      const user = userCredential.user;
+
+      // Por defecto, nuevos usuarios de Google son CLIENTES
+      await setDoc(doc(firestore, "users", user.uid), {
+        uid: user.uid,
+        name: user.displayName || "Usuario Google",
+        email: user.email,
+        role: "CLIENT",
+        createdAt: serverTimestamp(),
+      }, { merge: true });
+
+      toast({ title: "Sesión iniciada", description: "Acceso con Google exitoso." });
+      router.push(redirect);
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error con Google",
+        description: error.message,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      <Navbar />
+      <main className="flex-1 flex items-center justify-center p-4">
+        <Card className="w-full max-w-md border-none shadow-2xl rounded-[2.5rem] overflow-hidden">
+          <Tabs defaultValue="login" className="w-full">
+            <TabsList className="grid w-full grid-cols-2 rounded-none h-14 bg-muted/50">
+              <TabsTrigger value="login" className="data-[state=active]:bg-white data-[state=active]:text-primary font-bold">Inicia Sesión</TabsTrigger>
+              <TabsTrigger value="register" className="data-[state=active]:bg-white data-[state=active]:text-primary font-bold">Regístrate</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="login">
+              <form onSubmit={(e) => handleAuth(e, "login")}>
+                <CardHeader className="text-center space-y-2 py-8">
+                  <CardTitle className="text-3xl font-headline text-primary">Bienvenido</CardTitle>
+                  <CardDescription>Accede a tu cuenta para gestionar tus pedidos.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="email-login">Email</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input id="email-login" name="email" type="email" placeholder="tu@email.com" className="pl-10 h-12 rounded-xl" required />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="password-login">Contraseña</Label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input id="password-login" name="password" type="password" placeholder="••••••••" className="pl-10 h-12 rounded-xl" required />
+                    </div>
+                  </div>
+                </CardContent>
+                <CardFooter className="flex flex-col gap-4 py-8">
+                  <Button type="submit" className="w-full h-12 rounded-xl font-bold text-lg" disabled={loading}>
+                    {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Entrar"}
+                  </Button>
+                  <div className="relative w-full">
+                    <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
+                    <div className="relative flex justify-center text-xs uppercase"><span className="bg-background px-2 text-muted-foreground">O continúa con</span></div>
+                  </div>
+                  <Button type="button" variant="outline" className="w-full h-12 rounded-xl border-primary/20 hover:bg-primary/5 font-bold" onClick={handleGoogleSignIn} disabled={loading}>
+                    Google
+                  </Button>
+                </CardFooter>
+              </form>
+            </TabsContent>
+
+            <TabsContent value="register">
+              <form onSubmit={(e) => handleAuth(e, "register")}>
+                <CardHeader className="text-center space-y-2 py-8">
+                  <CardTitle className="text-3xl font-headline text-primary">Crea tu Cuenta</CardTitle>
+                  <CardDescription>Únete a TramaPro para tus proyectos textiles.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="name-reg">Nombre Completo</Label>
+                    <div className="relative">
+                      <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input id="name-reg" name="name" placeholder="Ej. Juan Pérez" className="pl-10 h-12 rounded-xl" required />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="email-reg">Email</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input id="email-reg" name="email" type="email" placeholder="tu@email.com" className="pl-10 h-12 rounded-xl" required />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="password-reg">Contraseña</Label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input id="password-reg" name="password" type="password" placeholder="Mínimo 6 caracteres" className="pl-10 h-12 rounded-xl" required minLength={6} />
+                    </div>
+                  </div>
+                </CardContent>
+                <CardFooter className="flex flex-col gap-4 py-8">
+                  <Button type="submit" className="w-full h-12 rounded-xl font-bold text-lg bg-accent hover:bg-accent/90 text-accent-foreground" disabled={loading}>
+                    {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Crear Cuenta"}
+                  </Button>
+                </CardFooter>
+              </form>
+            </TabsContent>
+          </Tabs>
+        </Card>
+      </main>
+    </div>
+  );
+}

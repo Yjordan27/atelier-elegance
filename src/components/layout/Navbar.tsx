@@ -6,9 +6,11 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Scissors, UserCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useUser } from "@/firebase";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { user } = useUser();
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -28,15 +30,20 @@ export function Navbar() {
           <Link href="/contact" className="text-sm font-medium hover:text-primary transition-colors">Contacto</Link>
           
           <div className="flex items-center gap-4 border-l pl-8">
-            <Link href="/login">
-              <Button variant="ghost" size="sm" className="gap-2">
-                <UserCircle className="w-4 h-4" />
-                Iniciar Sesión
-              </Button>
-            </Link>
-            <Link href="/register">
-              <Button size="sm" className="bg-primary hover:bg-primary/90">Registro</Button>
-            </Link>
+            {user ? (
+              <Link href={user.email?.includes('admin') ? "/dashboard/admin" : "/dashboard/client"}>
+                <Button variant="ghost" size="sm" className="gap-2">
+                  <UserCircle className="w-4 h-4" />
+                  Mi Panel
+                </Button>
+              </Link>
+            ) : (
+              <Link href="/login">
+                <Button className="bg-primary hover:bg-primary/90 rounded-xl px-6">
+                  Iniciar Sesión
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
 
@@ -53,13 +60,16 @@ export function Navbar() {
           <Link href="/services" className="block text-lg font-medium py-2" onClick={() => setIsOpen(false)}>Servicios</Link>
           <Link href="/about" className="block text-lg font-medium py-2" onClick={() => setIsOpen(false)}>Sobre Nosotros</Link>
           <Link href="/contact" className="block text-lg font-medium py-2" onClick={() => setIsOpen(false)}>Contacto</Link>
-          <div className="pt-4 flex flex-col gap-2">
-            <Link href="/login" onClick={() => setIsOpen(false)}>
-              <Button variant="outline" className="w-full">Iniciar Sesión</Button>
-            </Link>
-            <Link href="/register" onClick={() => setIsOpen(false)}>
-              <Button className="w-full bg-primary">Registro</Button>
-            </Link>
+          <div className="pt-4">
+            {user ? (
+              <Link href={user.email?.includes('admin') ? "/dashboard/admin" : "/dashboard/client"} onClick={() => setIsOpen(false)}>
+                <Button className="w-full bg-primary">Mi Panel</Button>
+              </Link>
+            ) : (
+              <Link href="/login" onClick={() => setIsOpen(false)}>
+                <Button className="w-full bg-primary">Iniciar Sesión / Registro</Button>
+              </Link>
+            )}
           </div>
         </div>
       )}
