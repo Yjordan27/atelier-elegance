@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, Suspense } from "react";
@@ -41,6 +42,7 @@ function LoginForm() {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
         
+        // Asignación de rol básica basada en el email para propósitos de demo
         const role = email.toLowerCase().includes("admin") ? "ADMIN" : "CLIENT";
 
         await setDoc(doc(firestore, "users", user.uid), {
@@ -76,6 +78,7 @@ function LoginForm() {
       const userCredential = await signInWithPopup(auth, provider);
       const user = userCredential.user;
 
+      // Actualizar perfil si es nuevo, pero no sobreescribir si ya existe
       await setDoc(doc(firestore, "users", user.uid), {
         uid: user.uid,
         name: user.displayName || "Usuario Google",
