@@ -36,13 +36,19 @@ export default function SubCategoryDetailPage() {
 
   if (!sub) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex flex-col items-center justify-center space-y-4">
         <p className="text-2xl font-bold text-primary">Este catálogo interno no está disponible.</p>
+        <Link href="/catalog"><Button variant="outline">Ir al catálogo principal</Button></Link>
       </div>
     );
   }
 
-  const handleReplicate = (itemId: string) => {
+  const handleViewDetail = (itemId: string) => {
+    router.push(`/catalog/item/${itemId}`);
+  };
+
+  const handleReplicate = (e: React.MouseEvent, itemId: string) => {
+    e.stopPropagation();
     if (!user) {
       router.push(`/login?redirect=/catalog/${categoryId}/${subCategoryId}`);
       return;
@@ -54,7 +60,6 @@ export default function SubCategoryDetailPage() {
     <div className="min-h-screen bg-background font-body">
       <Navbar />
       <main className="container mx-auto px-4 py-12">
-        {/* Breadcrumbs Level 3 */}
         <nav className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground mb-8 uppercase tracking-widest overflow-x-auto whitespace-nowrap">
           <Link href="/" className="hover:text-primary flex items-center gap-1 transition-colors">
             <Home className="w-3 h-3" />
@@ -91,18 +96,22 @@ export default function SubCategoryDetailPage() {
           <TabsList className="bg-white p-2 rounded-[2rem] shadow-sm border h-16 w-full max-w-md">
             <TabsTrigger value="prendas" className="flex-1 rounded-[1.5rem] font-bold data-[state=active]:bg-primary data-[state=active]:text-white h-full transition-all">
               <Shirt className="w-4 h-4 mr-2" />
-              Colección Prendas
+              Prendas
             </TabsTrigger>
             <TabsTrigger value="telas" className="flex-1 rounded-[1.5rem] font-bold data-[state=active]:bg-primary data-[state=active]:text-white h-full transition-all">
               <Pipette className="w-4 h-4 mr-2" />
-              Muestrario Telas
+              Telas
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="prendas" className="space-y-12 animate-in fade-in duration-500">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
               {sub.items.map((item) => (
-                <Card key={item.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[3rem] bg-white">
+                <Card 
+                  key={item.id} 
+                  onClick={() => handleViewDetail(item.id)}
+                  className="group cursor-pointer overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[3rem] bg-white"
+                >
                   <div className="relative aspect-[3/4] overflow-hidden">
                     <Image
                       src={item.imageUrl}
@@ -112,10 +121,10 @@ export default function SubCategoryDetailPage() {
                       data-ai-hint={item.imageHint}
                     />
                     <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-8 text-center space-y-4">
-                      <p className="text-white text-sm font-medium leading-relaxed">Reproducimos este diseño con tus medidas exactas en nuestro taller.</p>
-                      <Button onClick={() => handleReplicate(item.id)} className="bg-white text-primary hover:bg-white/90 font-bold rounded-2xl h-14 px-8 shadow-2xl">
+                      <Button onClick={(e) => handleReplicate(e, item.id)} className="bg-white text-primary hover:bg-white/90 font-bold rounded-2xl h-14 px-8 shadow-2xl">
                         Solicitar Réplica
                       </Button>
+                      <p className="text-white text-[10px] font-bold uppercase tracking-widest">Click para ver detalle</p>
                     </div>
                   </div>
                   <CardContent className="p-10 space-y-4">
@@ -128,7 +137,7 @@ export default function SubCategoryDetailPage() {
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Scissors className="w-3 h-3 text-accent" />
-                        Alta Costura
+                        Costurería
                       </div>
                     </div>
                   </CardContent>
@@ -169,7 +178,7 @@ export default function SubCategoryDetailPage() {
               <div className="space-y-4 flex-1">
                 <h4 className="text-3xl font-bold font-headline text-primary">Certificación de Materiales</h4>
                 <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl">
-                  Todas las telas presentadas en este catálogo institucional han sido validadas por su alta durabilidad y solidez de color para el uso intensivo escolar.
+                  Todas las telas presentadas han sido validadas por su alta durabilidad y solidez de color para el uso intensivo.
                 </p>
               </div>
               <Button variant="outline" className="rounded-2xl border-primary/20 text-primary font-bold hover:bg-primary hover:text-white h-14 px-10 text-lg">

@@ -4,7 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, Scissors, Home } from "lucide-react";
 import { CATALOG_DATA } from "@/lib/catalog-data";
@@ -15,8 +15,7 @@ export default function CatalogMainPage() {
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-12">
-        {/* Breadcrumbs Level 1 */}
-        <nav className="flex items-center gap-2 text-sm font-bold text-muted-foreground mb-8 uppercase tracking-widest">
+        <nav className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground mb-8 uppercase tracking-widest">
           <Link href="/" className="hover:text-primary flex items-center gap-1 transition-colors">
             <Home className="w-3 h-3" />
             Inicio
@@ -54,11 +53,11 @@ export default function CatalogMainPage() {
                   <div className="w-10 h-10 bg-primary/5 rounded-xl flex items-center justify-center">
                     <Scissors className="w-5 h-5" />
                   </div>
-                  <span>{category.subCategories.length} Catálogos Internos</span>
+                  <span className="text-xs uppercase tracking-widest">{category.subCategories.length} Catálogos Internos</span>
                 </div>
                 <Link href={`/catalog/${category.id}`}>
                   <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold rounded-2xl px-10 h-14 shadow-xl shadow-primary/20">
-                    Entrar al Catálogo
+                    Entrar
                     <ChevronRight className="ml-2 w-5 h-5" />
                   </Button>
                 </Link>

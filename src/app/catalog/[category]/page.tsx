@@ -23,8 +23,9 @@ export default function CategorySubPage() {
 
   if (!category) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex flex-col items-center justify-center space-y-4">
         <p className="text-2xl font-bold text-primary">Categoría no encontrada.</p>
+        <Link href="/catalog"><Button variant="outline">Volver al catálogo global</Button></Link>
       </div>
     );
   }
@@ -33,7 +34,6 @@ export default function CategorySubPage() {
     <div className="min-h-screen bg-background font-body">
       <Navbar />
       <main className="container mx-auto px-4 py-12">
-        {/* Breadcrumbs Level 2 */}
         <nav className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground mb-8 uppercase tracking-widest overflow-x-auto whitespace-nowrap">
           <Link href="/" className="hover:text-primary flex items-center gap-1 transition-colors">
             <Home className="w-3 h-3" />
