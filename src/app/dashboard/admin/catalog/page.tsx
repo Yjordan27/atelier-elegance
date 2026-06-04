@@ -16,15 +16,18 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { CATALOG_DATA } from "@/lib/catalog-data";
 
 export default function AdminCatalogManagementPage() {
-  const items = [
-    { id: '1', title: "Vestido de Gala 'Seda Real'", category: 'Vestidos', img: 'catalog-dress', status: 'Publicado' },
-    { id: '2', title: "Uniforme Corporativo Tech", category: 'Uniformes', img: 'catalog-uniform', status: 'Publicado' },
-    { id: '3', title: "Bordado Artesanal Flores", category: 'Bordados', img: 'catalog-embroidery', status: 'Borrador' },
-    { id: '4', title: "Colección Primavera Kids", category: 'Ropa infantil', img: 'catalog-kids', status: 'Publicado' },
-  ];
+  // Aplanamos los ítems para la gestión administrativa
+  const allItems: any[] = [];
+  CATALOG_DATA.forEach(cat => {
+    cat.subCategories.forEach(sub => {
+      sub.items.forEach(item => {
+        allItems.push({ ...item, categoryName: cat.name, subCategoryName: sub.name });
+      });
+    });
+  });
 
   return (
     <div className="min-h-screen bg-background">
@@ -58,16 +61,16 @@ export default function AdminCatalogManagementPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {items.map((item) => {
-            const placeholder = PlaceHolderImages.find(p => p.id === item.img);
+          {allItems.map((item) => {
             return (
               <Card key={item.id} className="border-none shadow-sm rounded-[2rem] overflow-hidden group hover:shadow-lg transition-all">
                 <div className="relative aspect-square">
                   <Image
-                    src={placeholder?.imageUrl || ""}
+                    src={item.imageUrl}
                     alt={item.title}
                     fill
                     className="object-cover"
+                    data-ai-hint={item.imageHint}
                   />
                   <div className="absolute top-4 right-4 flex gap-2">
                     <Button size="icon" variant="secondary" className="rounded-full shadow-lg bg-white/90 backdrop-blur-sm">
@@ -77,7 +80,7 @@ export default function AdminCatalogManagementPage() {
                 </div>
                 <CardContent className="p-6 space-y-4">
                   <div>
-                    <span className="text-[10px] font-bold text-accent uppercase tracking-widest">{item.category}</span>
+                    <span className="text-[10px] font-bold text-accent uppercase tracking-widest">{item.categoryName} - {item.subCategoryName}</span>
                     <h3 className="font-bold text-lg truncate">{item.title}</h3>
                   </div>
                   <div className="flex items-center justify-between pt-2 border-t">
@@ -89,7 +92,7 @@ export default function AdminCatalogManagementPage() {
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </div>
-                    <Link href={`/catalog/${item.id}`}>
+                    <Link href={`/catalog/item/${item.id}`}>
                       <Button variant="ghost" size="sm" className="gap-2 text-primary font-bold">
                         <Eye className="w-4 h-4" />
                         Vista Previa
